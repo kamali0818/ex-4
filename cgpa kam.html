@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CGPA Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(124deg, #79f7fe, #66a6ff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: black;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #66a6ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #558de8;
+        }
+
+        .subject {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CGPA Calculator</h1>
+    <label for="subjectCount">Number of Subjects:</label>
+    <input type="number" id="subjectCount" min="1" value="1">
+    <button onclick="generateInputs()">Set</button>
+
+    <form id="cgpaForm"></form>
+
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    function generateInputs() {
+        const count = document.getElementById('subjectCount').value;
+        const form = document.getElementById('cgpaForm');
+        form.innerHTML = '';
+
+        for (let i = 1; i <= count; i++) {
+            form.innerHTML += `
+                <div class="subject">
+                    <span>Subject ${i}</span>
+                    <input type="number" placeholder="Grade Point" id="gp${i}" min="0" step="0.1" required>
+                    <input type="number" placeholder="Credits" id="cr${i}" min="0" step="0.5" required>
+                </div>
+            `;
+        }
+    }
+
+    function calculateCGPA() {
+        const count = document.getElementById('subjectCount').value;
+        let totalPoints = 0, totalCredits = 0;
+
+        for (let i = 1; i <= count; i++) {
+            const gp = parseFloat(document.getElementById(`gp${i}`).value) || 0;
+            const cr = parseFloat(document.getElementById(`cr${i}`).value) || 0;
+
+            totalPoints += gp * cr;
+            totalCredits += cr;
+        }
+
+        if (totalCredits === 0) {
+            document.getElementById('result').innerHTML = "Please enter valid credits.";
+            return;
+        }
+
+        const cgpa = totalPoints / totalCredits;
+        document.getElementById('result').innerHTML = `Your CGPA is: ${cgpa.toFixed(2)}`;
+    }
+</script>
+
+</body>
+</html>
